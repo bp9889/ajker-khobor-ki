@@ -1,5 +1,6 @@
 import './fonts.css';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000'),
@@ -21,7 +22,9 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/fonts/anek-bangla-bengali.woff2" as="font" type="font/woff2" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      {/* Vercel Web Analytics: counts page views (no cookies, nothing about the reader). Only sends once it is enabled in
+          Vercel (project -> Analytics); on this PC it just logs to the console. */}
+      <body>{children}<Analytics /></body>
     </html>
   );
 }
